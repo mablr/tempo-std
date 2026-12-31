@@ -4,7 +4,7 @@ pragma solidity >=0.8.13 <0.9.0;
 import {IAccountKeychain} from "../src/interfaces/IAccountKeychain.sol";
 import {SignatureLib} from "../src/sig/SignatureLib.sol";
 import {KeyAuthorization, KeyAuthorizationLib} from "../src/tx/KeyAuthorizationLib.sol";
-import {TempoTransaction, TempoTransactionLib} from "../src/tx/TempoTransactionLib.sol";
+import {TempoCall, TempoTransaction, TempoTransactionLib} from "../src/tx/TempoTransactionLib.sol";
 import {VM_ADDRESS, VmRlp} from "../src/StdVm.sol";
 
 contract KeyAuthorizationLibTest {
@@ -105,6 +105,28 @@ contract KeyAuthorizationLibTest {
         bytes memory signature = SignatureLib.signSecp(privateKey, authorization.signingHash());
 
         _assertBytesEq(authorization.sign(privateKey), authorization.encodeSigned(signature));
+    }
+
+    function testWithCallAppendsInOrder() public pure {
+        TempoTransaction memory chained =
+            TempoTransactionLib.create().withCall(TOKEN, 0, hex"01").withCall(TARGET, 7, hex"02");
+        require(chained.calls.length == 2, "chained call count");
+        require(chained.calls[0].to == TOKEN && keccak256(chained.calls[0].data) == keccak256(hex"01"), "first call");
+        require(chained.calls[1].to == TARGET && chained.calls[1].value == 7, "second call");
+
+        TempoCall[] memory calls = new TempoCall[](2);
+        calls[0] = TempoCall({to: TOKEN, value: 0, data: hex"01"});
+        calls[1] = TempoCall({to: TARGET, value: 7, data: hex"02"});
+        _assertBytesEq(
+            chained.encode(VmRlp(VM_ADDRESS)), TempoTransactionLib.create().withCalls(calls).encode(VmRlp(VM_ADDRESS))
+        );
+
+        TempoTransaction memory appended = TempoTransactionLib.create().withCalls(calls).withCall(RECIPIENT, 0, hex"");
+        require(appended.calls.length == 3 && appended.calls[2].to == RECIPIENT, "withCall after withCalls");
+        require(calls.length == 2, "withCalls input not mutated");
+
+        TempoTransaction memory replaced = TempoTransactionLib.create().withCall(RECIPIENT, 0, hex"").withCalls(calls);
+        require(replaced.calls.length == 2 && replaced.calls[0].to == TOKEN, "withCalls after withCall");
     }
 
     function testTempoTransactionEmbedsAuthorizationAsList() public pure {

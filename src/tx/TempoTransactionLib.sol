@@ -104,14 +104,18 @@ library TempoTransactionLib {
         return self;
     }
 
-    /// @notice Convenience method to set a single call.
+    /// @notice Appends a call after the existing calls.
     function withCall(TempoTransaction memory self, address to, uint256 value, bytes memory data)
         internal
         pure
         returns (TempoTransaction memory)
     {
-        TempoCall[] memory calls = new TempoCall[](1);
-        calls[0] = TempoCall({to: to, value: value, data: data});
+        uint256 length = self.calls.length;
+        TempoCall[] memory calls = new TempoCall[](length + 1);
+        for (uint256 i = 0; i < length; i++) {
+            calls[i] = self.calls[i];
+        }
+        calls[length] = TempoCall({to: to, value: value, data: data});
         self.calls = calls;
         return self;
     }
