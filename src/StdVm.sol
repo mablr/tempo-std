@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
-pragma solidity >=0.8.13 <0.9.0;
+pragma solidity >=0.8.13 <0.10.0;
 
 // The standard Foundry Vm cheatcode address.
 // `address(uint160(uint256(keccak256("hevm cheat code"))))`.

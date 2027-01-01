@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
-pragma solidity >=0.8.13 <0.9.0;
+pragma solidity >=0.8.13 <0.10.0;
 
 /// @title IValidatorConfigV2 - Validator Config V2 Precompile Interface
 /// @notice Interface for managing consensus validators with append-only, delete-once semantics

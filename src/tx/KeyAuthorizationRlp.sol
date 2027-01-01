@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
-pragma solidity >=0.8.13 <0.9.0;
+pragma solidity >=0.8.13 <0.10.0;
 
 /// @notice Structural validation for one canonical RLP SignedKeyAuthorization.
 /// @dev Checks the wire schema, not signature recovery or chain-state authorization rules.

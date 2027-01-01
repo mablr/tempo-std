@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
-pragma solidity >=0.8.13 <0.9.0;
+pragma solidity >=0.8.13 <0.10.0;
 
 interface ITIP20RolesAuthErr {
     /// @notice Thrown when the caller lacks the required role for the requested action

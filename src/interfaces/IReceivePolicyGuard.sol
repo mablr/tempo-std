@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
-pragma solidity >=0.8.13 <0.9.0;
+pragma solidity >=0.8.13 <0.10.0;
 
 /// @title The interface for the TIP-1028 receive policy guard
 /// @notice Tracks blocked inbound TIP-20 transfers and mints until claimed or burned

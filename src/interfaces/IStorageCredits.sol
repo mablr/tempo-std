@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
-pragma solidity >=0.8.13 <0.9.0;
+pragma solidity >=0.8.13 <0.10.0;
 
 /// @title Storage Credits Precompile
 /// @notice Tracks credits earned when accounts clear storage slots.
