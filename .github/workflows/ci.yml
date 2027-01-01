@@ -11,8 +11,7 @@ on:
 
 env:
   SOLC_MINIMUM: "0.8.20"
-  SOLC_LATEST: "0.8.34"
-  SOLC_NEXT: "0.9.0"
+  SOLC_LATEST: "0.9.0"
   SOLC_PRERELEASE: "0.8.35-pre.1"
 
 jobs:
@@ -31,7 +30,6 @@ jobs:
         run: |
           MINIMUM="${{ env.SOLC_MINIMUM }}"
           LATEST="${{ env.SOLC_LATEST }}"
-          NEXT="${{ env.SOLC_NEXT }}"
           PRERELEASE="${{ env.SOLC_PRERELEASE }}"
           matrix='{"include":['
           for toolchain in stable nightly; do
@@ -40,8 +38,6 @@ jobs:
               "--via-ir" \
               "--use solc:${LATEST}" \
               "--use solc:${LATEST} --via-ir" \
-              "--use solc:${NEXT}" \
-              "--use solc:${NEXT} --via-ir" \
               "--use solc:${MINIMUM}" \
               "--use solc:${MINIMUM} --via-ir"
             do
